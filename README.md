@@ -67,7 +67,7 @@ The pin is advanced with `scripts/bump-nightly.sh`, which tags the outgoing nigh
 | Lint | Category | Default | Description |
 |---|---|---|---|
 | `crushy::deep_path` | style | warn | Inline paths with four or more segments (e.g. `a::b::c::d()`); bring the item into scope with `use`. |
-| `crushy::length_fill` | style | warn | `Length::Fill` and `Length::Fixed(_)`; prefer `iced::Fill` or a bare number. |
+| `crushy::length_fill` | style | warn | iced's `Length::Fill` and `Length::Fixed(_)` as call arguments; prefer `iced::Fill` or a bare number. |
 | `crushy::use_as_rename` | restriction | allow | `use ... as Name` import aliases (`as _` and `as self` are exempt). |
 
 ## Lint levels
@@ -91,6 +91,10 @@ A lint is wired up in three places:
 1. `crushy_lints/src/<name>.rs` — the implementation. `length_fill.rs` is a minimal example: `declare_crushy_lint!` declares the lint, `declare_lint_pass!` declares the pass, and `impl EarlyLintPass` performs the match.
 2. `crushy_lints/src/lib.rs` — register the pass in `register_lint_passes`.
 3. `crushy_lints/src/declared_lints.rs` — add the lint's `_INFO` entry to the `LINTS` array.
+
+Add a UI test as `tests/ui/<name>.rs`. `cargo uitest` runs `crushy-driver` on each file and compares its output with the `.stderr` file beside it (no `.stderr` file means no output); `cargo uibless` rewrites those files. A test can depend on stand-in crates under `tests/ui/auxiliary/` with `//@aux-build:<file>.rs` lines, such as the `iced_core` and `iced` stubs.
+
+No lint fires in generated source: a file with an `@generated` or `auto-generated` comment in its first five lines. The check lives in the `crushy_utils::diagnostics` helpers every lint emits through.
 
 Use `LateLintPass` instead of `EarlyLintPass` when a lint needs type information; the type-inspection helpers live in `crushy_utils`.
 

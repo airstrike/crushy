@@ -1,0 +1,30 @@
+warning: use a bare number instead of `Length::Fixed(_)`
+  --> tests/ui/length_fill.rs:5:47
+   |
+LL |     container.width(iced::Length::Fill).width(iced::Length::Fixed(20.0))
+   |                                               ^^^^^^^^^^^^^^^^^^^^^^^^^ help: use the number directly: `20.0`
+   |
+   = note: `#[warn(crushy::length_fixed)]` on by default
+
+warning: use `Fill` from `iced` instead of `Length::Fill`
+  --> tests/ui/length_fill.rs:5:21
+   |
+LL |     container.width(iced::Length::Fill).width(iced::Length::Fixed(20.0))
+   |                     ^^^^^^^^^^^^^^^^^^ help: import `iced::Fill` and use it directly: `Fill`
+   |
+   = note: `#[warn(crushy::length_fill)]` on by default
+
+warning: use a bare number instead of `Length::Fixed(_)`
+  --> tests/ui/length_fill.rs:10:41
+   |
+LL |     container.width(Length::Fill).width(Length::Fixed(20.0))
+   |                                         ^^^^^^^^^^^^^^^^^^^ help: use the number directly: `20.0`
+
+warning: use `Fill` from `iced` instead of `Length::Fill`
+  --> tests/ui/length_fill.rs:10:21
+   |
+LL |     container.width(Length::Fill).width(Length::Fixed(20.0))
+   |                     ^^^^^^^^^^^^ help: import `iced::Fill` and use it directly: `Fill`
+
+warning: 4 warnings emitted
+

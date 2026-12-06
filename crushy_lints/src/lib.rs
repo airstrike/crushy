@@ -11,6 +11,7 @@
 
 extern crate rustc_ast;
 extern crate rustc_errors;
+extern crate rustc_hir;
 extern crate rustc_lint;
 extern crate rustc_session;
 extern crate rustc_span;
@@ -66,7 +67,7 @@ pub fn register_lint_passes(store: &mut rustc_lint::LintStore, conf: &'static Co
     store.register_early_lint_pass(Box::new(|| Box::new(container_combine_align::ContainerCombineAlign)));
     store.register_early_lint_pass(Box::new(move || Box::new(deep_path::DeepPath::new(conf))));
     store.register_early_lint_pass(Box::new(|| Box::new(imported_message::ImportedMessage)));
-    store.register_early_lint_pass(Box::new(|| Box::new(length_fill::LengthFill)));
+    store.register_late_lint_pass(Box::new(|_| Box::new(length_fill::LengthFill)));
     store.register_early_lint_pass(Box::new(|| Box::new(message_naming::MessageNaming)));
     store.register_early_lint_pass(Box::new(|| Box::new(use_as_rename::UseAsRename)));
 }
